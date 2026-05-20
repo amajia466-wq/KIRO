@@ -1,262 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Newton's Three Laws — Interactive Physics Lab</title>
+<title>নিউটনের গতির সূত্র — ভার্চুয়াল ক্লাসরুম ল্যাব</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b1020;
-    --panel:#121a33;
-    --panel-2:#1a2347;
-    --accent:#5cc8ff;
-    --accent-2:#ffd166;
-    --good:#48d597;
-    --bad:#ff6b6b;
-    --text:#e9eefc;
-    --muted:#9aa6c7;
-    --grid:rgba(255,255,255,.06);
+    --bg:#f5f7fb;
+    --ink:#0f1a2e;
+    --muted:#5b6781;
+    --line:#dbe2ee;
+    --panel:#ffffff;
+    --panel-2:#eef2f9;
+    --accent:#1f6feb;
+    --accent-2:#0a4ec1;
+    --good:#1aa164;
+    --warn:#d97706;
+    --bad:#dc2626;
+    --gold:#b58900;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 20% -10%,#1b275a 0%,var(--bg) 60%);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-  header{
-    padding:18px 24px;display:flex;align-items:center;justify-content:space-between;
-    border-bottom:1px solid rgba(255,255,255,.08);
-    background:linear-gradient(90deg,rgba(92,200,255,.08),rgba(255,209,102,.05));
-    position:sticky;top:0;backdrop-filter:blur(8px);z-index:10
-  }
-  header h1{margin:0;font-size:22px;letter-spacing:.5px}
-  header h1 span{color:var(--accent)}
-  header .sub{color:var(--muted);font-size:13px}
-  .tabs{display:flex;gap:8px;padding:14px 24px;flex-wrap:wrap}
-  .tab{
-    padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid rgba(255,255,255,.08);
-    cursor:pointer;color:var(--muted);font-weight:600;transition:.2s
-  }
-  .tab.active{background:linear-gradient(135deg,var(--accent),#7a5cff);color:#0b1020;border-color:transparent;box-shadow:0 8px 24px rgba(92,200,255,.25)}
-  .tab:hover{color:var(--text)}
-  main{padding:0 24px 40px;max-width:1400px;margin:0 auto}
-  .law{display:none;animation:fade .35s ease}
-  .law.active{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:'Hind Siliguri','Noto Sans Bengali','SolaimanLipi','Kalpurush','Vrinda','Shonar Bangla',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
 
-  .grid{display:grid;grid-template-columns:1.4fr .9fr;gap:18px}
-  @media (max-width:1000px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-  .card h2{margin:0 0 6px;font-size:18px}
-  .card p.lead{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.5}
-  .formula{
-    display:inline-block;background:var(--panel-2);padding:6px 12px;border-radius:8px;
-    font-family:"Cambria Math","Times New Roman",serif;font-size:18px;color:var(--accent-2);margin:6px 0
+  /* ---------- HEADER ---------- */
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  header .brand{display:flex;align-items:center;gap:14px}
+  header .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#1f6feb,#7a5cff);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;font-family:'Tiro Bangla',serif}
+  header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
+  header .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  header .meta{font-size:13px;color:var(--muted)}
+
+  /* ---------- TABS ---------- */
+  .tabbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:30}
+  .tab{padding:9px 16px;border-radius:8px;border:1px solid transparent;background:transparent;
+    color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;transition:.15s;
+    font-family:inherit}
+  .tab:hover{background:var(--panel-2);color:var(--ink)}
+  .tab.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(31,111,235,.25)}
+  .tab.blank{color:var(--gold)}
+  .tab.blank.active{background:var(--gold);color:#fff;box-shadow:0 4px 12px rgba(181,137,0,.25)}
+  .divider{width:1px;height:26px;background:var(--line);margin:0 6px}
+
+  /* ---------- PAINT TOOLBAR ---------- */
+  .paintbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:50px;z-index:25}
+  .pbtn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;
+    align-items:center;gap:6px;font-family:inherit;transition:.15s}
+  .pbtn:hover{background:var(--panel-2)}
+  .pbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pbtn.danger{color:var(--bad);border-color:#fbcaca}
+  .pbtn.danger:hover{background:#fdecec}
+  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;
+    box-shadow:0 0 0 1px var(--line);transition:transform .12s}
+  .swatch:hover{transform:scale(1.12)}
+  .swatch.on{box-shadow:0 0 0 3px var(--accent)}
+  .sizebtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+    cursor:pointer;display:grid;place-items:center}
+  .sizebtn span{display:block;background:#0f1a2e;border-radius:50%}
+  .sizebtn.on{border-color:var(--accent);background:#eef4ff}
+  .label-group{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+    padding:0 4px;font-weight:600}
+
+  /* ---------- PAGES / STAGE ---------- */
+  main{padding:20px 24px 40px;max-width:1500px;margin:0 auto}
+  .page{display:none}
+  .page.active{display:block}
+  .page-title{display:flex;align-items:baseline;justify-content:space-between;
+    margin:0 4px 12px;flex-wrap:wrap;gap:8px}
+  .page-title h2{margin:0;font-size:22px;font-weight:700}
+  .page-title .formula{font-family:'Tiro Bangla','Cambria Math',serif;font-size:18px;
+    color:var(--accent-2);background:#eef4ff;padding:5px 12px;border-radius:8px}
+  .page-desc{color:var(--muted);font-size:14px;margin:0 4px 14px;line-height:1.6;max-width:1100px}
+
+  .stage{position:relative;background:#0d1430;border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,26,46,.12);border:1px solid var(--line)}
+  .stage canvas.sim{display:block;width:100%;height:auto}
+  .stage canvas.paint{position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;cursor:crosshair}
+  .stage.draw canvas.paint{pointer-events:auto}
+  .stage.whiteboard{background:#ffffff}
+
+  /* ---------- CONTROLS ---------- */
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
+    margin-top:14px}
+  .ctl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);
+    margin-bottom:6px;font-weight:600}
+  .ctl label b{color:var(--accent-2);font-size:14px}
+  input[type=range]{width:100%;accent-color:var(--accent);height:6px}
+  .ctl-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;
+    background:var(--accent);color:#fff;font-family:inherit;font-size:14px;transition:.15s}
+  .btn:hover{background:var(--accent-2)}
+  .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.secondary:hover{background:var(--panel-2)}
+  .btn.warn{background:var(--warn);color:#fff}
+  .btn.warn:hover{background:#b45309}
+  .btn.good{background:var(--good)}
+  .btn.good:hover{background:#15885a}
+
+  /* ---------- READOUTS ---------- */
+  .readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;
+    margin-top:12px}
+  .read{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .read .k{color:var(--muted);font-size:12px;font-weight:600}
+  .read .v{font-size:18px;font-weight:700;color:var(--accent-2);font-variant-numeric:tabular-nums}
+
+  /* ---------- USE CASES (small footer expander) ---------- */
+  .uc{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px}
+  .uc summary{font-weight:700;cursor:pointer;color:var(--ink);font-size:14px;
+    list-style:none;display:flex;align-items:center;gap:8px}
+  .uc summary::before{content:'▸';color:var(--accent);transition:.2s}
+  .uc[open] summary::before{transform:rotate(90deg)}
+  .uc ul{margin:10px 0 0 22px;padding:0;line-height:1.8;font-size:14px;color:#2c3a55}
+  .uc ul li b{color:var(--accent-2)}
+
+  /* ---------- WHITEBOARD CANVAS BG ---------- */
+  .stage.whiteboard{aspect-ratio: 7 / 4}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+  /* full-screen mode tweaks */
+  :fullscreen{background:var(--bg);overflow:auto}
+  :fullscreen main{padding-top:10px}
+
+  @media (max-width:700px){
+    header{padding:12px 16px}
+    main{padding:14px 12px 30px}
+    .tabbar,.paintbar{padding:8px 12px}
   }
-  canvas{width:100%;height:340px;background:linear-gradient(180deg,#0d1430,#0a0f24);border-radius:12px;display:block;border:1px solid rgba(255,255,255,.06)}
-  .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
-  .control{flex:1;min-width:200px;background:var(--panel-2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05)}
-  .control label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
-  .control label b{color:var(--accent)}
-  input[type=range]{width:100%;accent-color:var(--accent)}
-  .btn{
-    border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;
-    background:linear-gradient(135deg,var(--accent),#7a5cff);color:#0b1020
-  }
-  .btn.secondary{background:var(--panel-2);color:var(--text);border:1px solid rgba(255,255,255,.1)}
-  .btn.warn{background:linear-gradient(135deg,#ff6b6b,#ffb86b);color:#1b0a0a}
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-  .stat{background:var(--panel-2);border-radius:10px;padding:10px;border:1px solid rgba(255,255,255,.06)}
-  .stat span{display:block;color:var(--muted);font-size:12px}
-  .stat b{font-size:18px;color:var(--accent-2)}
-  .usecase{background:linear-gradient(135deg,rgba(92,200,255,.1),rgba(122,92,255,.08));border:1px dashed rgba(92,200,255,.3);padding:12px 14px;border-radius:12px;margin-top:12px}
-  .usecase h4{margin:0 0 6px;color:var(--accent)}
-  .usecase ul{margin:6px 0 0 18px;padding:0;color:var(--text);line-height:1.6;font-size:14px}
-  .toggle{display:flex;gap:8px;align-items:center}
-  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--panel-2);border:1px solid rgba(255,255,255,.08);color:var(--muted)}
-  .pill.on{background:var(--good);color:#08221a;border-color:transparent}
-  .pill.off{background:var(--bad);color:#2a0808;border-color:transparent}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
 </style>
 </head>
 <body>
 
 <header>
-  <div>
-    <h1>Newton's <span>Three Laws</span> of Motion — Virtual Lab</h1>
-    <div class="sub">Interactive simulations for the classroom · drag the sliders · watch physics happen</div>
+  <div class="brand">
+    <div class="logo">প</div>
+    <div>
+      <h1>নিউটনের গতির সূত্র — ভার্চুয়াল ল্যাব</h1>
+      <div class="sub">শ্রেণিকক্ষের জন্য ইন্টারেক্টিভ পদার্থবিজ্ঞান প্রদর্শনী</div>
+    </div>
   </div>
-  <div class="pill">Built for teaching</div>
+  <div class="meta">শিক্ষকের সরঞ্জাম · বাংলা সংস্করণ</div>
 </header>
 
-<div class="tabs">
-  <button class="tab active" data-law="1">1st Law · Inertia</button>
-  <button class="tab" data-law="2">2nd Law · F = m·a</button>
-  <button class="tab" data-law="3">3rd Law · Action–Reaction</button>
+<!-- TABS -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab active" data-page="p1">১ম সূত্র · জড়তা</button>
+  <button class="tab" data-page="p2">২য় সূত্র · F = m·a</button>
+  <button class="tab" data-page="p3">৩য় সূত্র · ক্রিয়া–প্রতিক্রিয়া</button>
+  <span class="divider"></span>
+  <button class="tab blank" data-page="b1">📄 সাদা পাতা</button>
+  <button class="tab blank" data-page="b2">📑 দাগ কাটা পাতা</button>
+  <button class="tab blank" data-page="b3">📐 গ্রিড পাতা</button>
+</nav>
+
+<!-- PAINT TOOLBAR -->
+<div class="paintbar">
+  <button class="pbtn" id="drawToggle">✏️ আঁকার মোড</button>
+
+  <span class="label-group">রং:</span>
+  <span class="swatch on" data-color="#dc2626" style="background:#dc2626" title="লাল"></span>
+  <span class="swatch" data-color="#1f6feb" style="background:#1f6feb" title="নীল"></span>
+  <span class="swatch" data-color="#15885a" style="background:#15885a" title="সবুজ"></span>
+  <span class="swatch" data-color="#eab308" style="background:#eab308" title="হলুদ"></span>
+  <span class="swatch" data-color="#ffffff" style="background:#ffffff" title="সাদা"></span>
+  <span class="swatch" data-color="#0f1a2e" style="background:#0f1a2e" title="কালো"></span>
+
+  <span class="label-group">পুরুত্ব:</span>
+  <button class="sizebtn" data-size="2"><span style="width:4px;height:4px"></span></button>
+  <button class="sizebtn on" data-size="4"><span style="width:8px;height:8px"></span></button>
+  <button class="sizebtn" data-size="8"><span style="width:14px;height:14px"></span></button>
+  <button class="sizebtn" data-size="14"><span style="width:20px;height:20px"></span></button>
+
+  <button class="pbtn" id="eraserBtn">🧽 মোছার রবার</button>
+  <button class="pbtn" id="lineBtn">📏 সরল রেখা</button>
+  <button class="pbtn danger" id="clearBtn">🗑️ সব মুছুন</button>
+
+  <span style="flex:1"></span>
+
+  <button class="pbtn" id="saveBtn">💾 ছবি সেভ</button>
+  <button class="pbtn" id="fsBtn">⛶ পূর্ণ পর্দা</button>
 </div>
 
 <main>
 
-  <!-- ===================== LAW 1 ===================== -->
-  <section class="law active" id="law1">
-    <div class="grid">
-      <div class="card">
-        <h2>Newton's First Law — The Law of Inertia</h2>
-        <p class="lead">"An object at rest stays at rest, and an object in motion stays in motion at constant velocity, unless acted upon by an external force."</p>
-        <canvas id="cv1" width="900" height="340"></canvas>
-        <div class="row">
-          <div class="control">
-            <label>Push impulse <b><span id="pushVal">50</span> N·s</b></label>
-            <input id="pushSlider" type="range" min="10" max="200" value="50">
-          </div>
-          <div class="control">
-            <label>Friction coefficient <b><span id="fricVal">0.05</span></b></label>
-            <input id="fricSlider" type="range" min="0" max="50" value="5">
-          </div>
-          <div class="control toggle">
-            <button class="btn" id="pushBtn">Apply Push →</button>
-            <button class="btn secondary" id="resetBtn1">Reset</button>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><span>Velocity</span><b><span id="vel1">0.00</span> m/s</b></div>
-          <div class="stat"><span>Net Force</span><b><span id="net1">0.00</span> N</b></div>
-          <div class="stat"><span>Surface</span><b><span id="surf1">Rough</span></b></div>
-          <div class="stat"><span>State</span><b><span id="state1">At Rest</span></b></div>
-        </div>
-      </div>
+  <!-- ====== PAGE 1: First Law ====== -->
+  <section class="page active" id="p1">
+    <div class="page-title">
+      <h2>প্রথম সূত্র — জড়তার সূত্র</h2>
+      <span class="formula">যদি ΣF = 0 হয়, তবে a = 0 এবং v = ধ্রুবক</span>
+    </div>
+    <p class="page-desc">
+      "কোনো বস্তু স্থির অবস্থায় থাকলে স্থিরই থাকবে, আর গতিশীল অবস্থায় থাকলে
+      একই বেগে সরলরেখায় চলতে থাকবে — যতক্ষণ না বাইরের কোনো বল তার উপর প্রয়োগ করা হয়।"
+    </p>
 
-      <div class="card">
-        <h2>What you're seeing</h2>
-        <p class="lead">The block won't move on its own. Apply a push and watch it. With <b>zero friction</b> (slide friction to 0) the block keeps moving forever — that's inertia in space. With friction, an external force slows it down.</p>
-        <div class="formula">ΣF = 0  ⇒  a = 0  ⇒  v = constant</div>
+    <div class="stage" data-stage="1">
+      <canvas class="sim" id="cv1" width="1200" height="500"></canvas>
+      <canvas class="paint" id="pt1" width="1200" height="500"></canvas>
+    </div>
 
-        <div class="usecase">
-          <h4>Real-world use cases</h4>
-          <ul>
-            <li><b>Seatbelts:</b> when a car stops suddenly, your body keeps moving forward — inertia.</li>
-            <li><b>Tablecloth trick:</b> pull the cloth fast; dishes stay due to inertia.</li>
-            <li><b>Spacecraft cruising:</b> no air, no friction — engines off, still moving.</li>
-            <li><b>Hockey puck on ice:</b> low friction, glides for a long time.</li>
-          </ul>
-        </div>
+    <div class="controls">
+      <div class="ctl">
+        <label>প্রয়োগকৃত ধাক্কা <b><span id="pushVal">৫০</span> N·s</b></label>
+        <input id="pushSlider" type="range" min="10" max="200" value="50">
       </div>
+      <div class="ctl">
+        <label>ঘর্ষণ গুণাঙ্ক μ <b><span id="fricVal">০.০৫</span></b></label>
+        <input id="fricSlider" type="range" min="0" max="50" value="5">
+      </div>
+      <div class="ctl ctl-actions">
+        <button class="btn" id="pushBtn">ধাক্কা দিন →</button>
+        <button class="btn secondary" id="resetBtn1">রিসেট</button>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="read"><div class="k">বেগ (v)</div><div class="v"><span id="vel1">০.০০</span> m/s</div></div>
+      <div class="read"><div class="k">নীট বল</div><div class="v"><span id="net1">০.০০</span> N</div></div>
+      <div class="read"><div class="k">পৃষ্ঠের ধরন</div><div class="v" style="font-size:15px"><span id="surf1">অমসৃণ</span></div></div>
+      <div class="read"><div class="k">অবস্থা</div><div class="v" style="font-size:15px"><span id="state1">স্থির</span></div></div>
+    </div>
+
+    <details class="uc">
+      <summary>বাস্তব জীবনে প্রয়োগ — উদাহরণ</summary>
+      <ul>
+        <li><b>সিটবেল্ট:</b> গাড়ি হঠাৎ থামলে দেহ সামনের দিকে এগিয়ে যায় — এটিই জড়তা।</li>
+        <li><b>টেবিলক্লথ কৌশল:</b> দ্রুত কাপড় টানলে প্লেট-গ্লাস তার জায়গায় থাকে।</li>
+        <li><b>মহাকাশযান:</b> বায়ু ও ঘর্ষণ নেই — ইঞ্জিন বন্ধ থাকলেও সমান বেগে চলতে থাকে।</li>
+        <li><b>হকি পাক বরফে:</b> অল্প ঘর্ষণে অনেক দূর গড়িয়ে যায়।</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ====== PAGE 2: Second Law ====== -->
+  <section class="page" id="p2">
+    <div class="page-title">
+      <h2>দ্বিতীয় সূত্র — বল, ভর ও ত্বরণ</h2>
+      <span class="formula">F = m · a   ⇒   a = F / m</span>
+    </div>
+    <p class="page-desc">
+      "কোনো বস্তুর ত্বরণ তার উপর প্রযুক্ত নীট বলের সমানুপাতিক এবং বস্তুর ভরের ব্যস্তানুপাতিক।"
+      একই বল প্রয়োগ করলেও ভারী বস্তু কম ত্বরণে চলে।
+    </p>
+
+    <div class="stage" data-stage="2">
+      <canvas class="sim" id="cv2" width="1200" height="500"></canvas>
+      <canvas class="paint" id="pt2" width="1200" height="500"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label>প্রযুক্ত বল (F) <b><span id="fVal">৪০</span> N</b></label>
+        <input id="fSlider" type="range" min="-150" max="150" value="40">
+      </div>
+      <div class="ctl">
+        <label>ভর (m) <b><span id="mVal">৫</span> kg</b></label>
+        <input id="mSlider" type="range" min="1" max="50" value="5">
+      </div>
+      <div class="ctl ctl-actions">
+        <button class="btn secondary" id="resetBtn2">অবস্থান রিসেট</button>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="read"><div class="k">ত্বরণ a = F/m</div><div class="v"><span id="aVal">৮.০০</span> m/s²</div></div>
+      <div class="read"><div class="k">বেগ (v)</div><div class="v"><span id="vVal">০.০০</span> m/s</div></div>
+      <div class="read"><div class="k">বলের দিক</div><div class="v" style="font-size:15px"><span id="dirVal">→ ডান</span></div></div>
+      <div class="read"><div class="k">ভরের শ্রেণি</div><div class="v" style="font-size:15px"><span id="scaleVal">হালকা</span></div></div>
+    </div>
+
+    <details class="uc">
+      <summary>বাস্তব জীবনে প্রয়োগ — উদাহরণ</summary>
+      <ul>
+        <li><b>বাজারের ট্রলি:</b> খালি ট্রলি সহজে ঠেলে নেয়া যায়, ভরা ট্রলিতে বেশি বল লাগে।</li>
+        <li><b>রকেট:</b> জ্বালানি পুড়লে ভর কমে — ত্বরণ বেড়ে যায়।</li>
+        <li><b>ক্রিকেট/ফুটবল:</b> ভারী বল বেগ পেতে বেশি বল প্রয়োজন।</li>
+        <li><b>গাড়ির ইঞ্জিন:</b> বেশি অশ্বশক্তি = দ্রুত ত্বরণ।</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ====== PAGE 3: Third Law ====== -->
+  <section class="page" id="p3">
+    <div class="page-title">
+      <h2>তৃতীয় সূত্র — ক্রিয়া ও প্রতিক্রিয়া</h2>
+      <span class="formula">F<sub>ক্রিয়া</sub> = − F<sub>প্রতিক্রিয়া</sub></span>
+    </div>
+    <p class="page-desc">
+      "প্রত্যেক ক্রিয়ার একটি সমান ও বিপরীত প্রতিক্রিয়া আছে।" বল সর্বদা জোড়ায় কাজ করে — দুটি ভিন্ন বস্তুর উপর।
+      রকেট গরম গ্যাসকে নিচের দিকে ঠেলে দেয়, আর গ্যাস রকেটকে উপরের দিকে ঠেলে দেয়।
+    </p>
+
+    <div class="stage" data-stage="3">
+      <canvas class="sim" id="cv3" width="1200" height="500"></canvas>
+      <canvas class="paint" id="pt3" width="1200" height="500"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label>থ্রাস্ট বল <b><span id="thrustVal">১২০</span> N</b></label>
+        <input id="thrustSlider" type="range" min="0" max="400" value="120">
+      </div>
+      <div class="ctl">
+        <label>রকেটের ভর <b><span id="rmVal">৮</span> kg</b></label>
+        <input id="rmSlider" type="range" min="2" max="30" value="8">
+      </div>
+      <div class="ctl ctl-actions">
+        <button class="btn good" id="ignite">🚀 ইগনাইট</button>
+        <button class="btn warn" id="cutoff">বন্ধ করুন</button>
+        <button class="btn secondary" id="resetBtn3">রিসেট</button>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="read"><div class="k">ক্রিয়া (গ্যাস নিচে)</div><div class="v"><span id="actVal">০</span> N</div></div>
+      <div class="read"><div class="k">প্রতিক্রিয়া (রকেট উপরে)</div><div class="v"><span id="reactVal">০</span> N</div></div>
+      <div class="read"><div class="k">উচ্চতা</div><div class="v"><span id="altVal">০.০</span> m</div></div>
+      <div class="read"><div class="k">নীট ঊর্ধ্ব ত্বরণ</div><div class="v"><span id="naVal">০.০</span> m/s²</div></div>
+    </div>
+
+    <details class="uc">
+      <summary>বাস্তব জীবনে প্রয়োগ — উদাহরণ</summary>
+      <ul>
+        <li><b>রকেট উৎক্ষেপণ:</b> গ্যাস নিচে, রকেট উপরে।</li>
+        <li><b>হাঁটা:</b> পা মাটিকে পেছনে ঠেলে, মাটি আপনাকে সামনে ঠেলে।</li>
+        <li><b>সাঁতার:</b> হাত পানিকে পেছনে ঠেলে, পানি আপনাকে সামনে নিয়ে যায়।</li>
+        <li><b>বন্দুকের ধাক্কা:</b> গুলি সামনে যায়, বন্দুক পেছনে ঝাঁকি দেয়।</li>
+        <li><b>বেলুন ছেড়ে দিলে:</b> বাতাস একদিকে, বেলুন অন্যদিকে।</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ====== BLANK PAGES ====== -->
+  <section class="page" id="b1">
+    <div class="page-title">
+      <h2>সাদা পাতা — শিক্ষকের ফ্রি বোর্ড</h2>
+      <span class="formula">আঁকুন · লিখুন · বোঝান</span>
+    </div>
+    <div class="stage whiteboard" data-stage="b1">
+      <canvas class="sim" id="cvb1" width="1400" height="800"></canvas>
+      <canvas class="paint" id="ptb1" width="1400" height="800"></canvas>
     </div>
   </section>
 
-  <!-- ===================== LAW 2 ===================== -->
-  <section class="law" id="law2">
-    <div class="grid">
-      <div class="card">
-        <h2>Newton's Second Law — Force, Mass &amp; Acceleration</h2>
-        <p class="lead">"The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass."</p>
-        <canvas id="cv2" width="900" height="340"></canvas>
-        <div class="row">
-          <div class="control">
-            <label>Applied Force F <b><span id="fVal">40</span> N</b></label>
-            <input id="fSlider" type="range" min="-150" max="150" value="40">
-          </div>
-          <div class="control">
-            <label>Mass m <b><span id="mVal">5</span> kg</b></label>
-            <input id="mSlider" type="range" min="1" max="50" value="5">
-          </div>
-          <div class="control toggle">
-            <button class="btn secondary" id="resetBtn2">Reset Position</button>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><span>Acceleration  a = F/m</span><b><span id="aVal">8.00</span> m/s²</b></div>
-          <div class="stat"><span>Velocity</span><b><span id="vVal">0.00</span> m/s</b></div>
-          <div class="stat"><span>Force direction</span><b><span id="dirVal">→ Right</span></b></div>
-          <div class="stat"><span>Mass scale</span><b><span id="scaleVal">Light</span></b></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>What you're seeing</h2>
-        <p class="lead">Same force, heavier box → less acceleration. Same mass, more force → more acceleration. Try negative force to push it the other way.</p>
-        <div class="formula">F = m · a   ⇒   a = F / m</div>
-
-        <div class="usecase">
-          <h4>Real-world use cases</h4>
-          <ul>
-            <li><b>Shopping cart:</b> empty cart accelerates easily; full cart needs more push.</li>
-            <li><b>Rockets:</b> as fuel burns, mass drops → acceleration grows.</li>
-            <li><b>Sports:</b> a heavier bowling ball needs more force for the same speed than a tennis ball.</li>
-            <li><b>Car engines:</b> more force (horsepower) means quicker 0–100 km/h.</li>
-          </ul>
-        </div>
-      </div>
+  <section class="page" id="b2">
+    <div class="page-title">
+      <h2>দাগ কাটা পাতা — লেখার জন্য</h2>
+      <span class="formula">সংজ্ঞা ও সমীকরণ লিখতে উপযুক্ত</span>
+    </div>
+    <div class="stage whiteboard" data-stage="b2">
+      <canvas class="sim" id="cvb2" width="1400" height="800"></canvas>
+      <canvas class="paint" id="ptb2" width="1400" height="800"></canvas>
     </div>
   </section>
 
-  <!-- ===================== LAW 3 ===================== -->
-  <section class="law" id="law3">
-    <div class="grid">
-      <div class="card">
-        <h2>Newton's Third Law — Action &amp; Reaction</h2>
-        <p class="lead">"For every action, there is an equal and opposite reaction." Forces always come in pairs that act on two different bodies.</p>
-        <canvas id="cv3" width="900" height="340"></canvas>
-        <div class="row">
-          <div class="control">
-            <label>Thrust force <b><span id="thrustVal">120</span> N</b></label>
-            <input id="thrustSlider" type="range" min="0" max="300" value="120">
-          </div>
-          <div class="control">
-            <label>Rocket mass <b><span id="rmVal">8</span> kg</b></label>
-            <input id="rmSlider" type="range" min="2" max="30" value="8">
-          </div>
-          <div class="control toggle">
-            <button class="btn" id="ignite">🚀 Ignite</button>
-            <button class="btn warn" id="cutoff">Cut Off</button>
-            <button class="btn secondary" id="resetBtn3">Reset</button>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><span>Action (gas down)</span><b><span id="actVal">0</span> N</b></div>
-          <div class="stat"><span>Reaction (rocket up)</span><b><span id="reactVal">0</span> N</b></div>
-          <div class="stat"><span>Altitude</span><b><span id="altVal">0.0</span> m</b></div>
-          <div class="stat"><span>Net upward acc.</span><b><span id="naVal">0.0</span> m/s²</b></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>What you're seeing</h2>
-        <p class="lead">The rocket pushes hot gas <b>downward</b> (action). The gas pushes the rocket <b>upward</b> with equal force (reaction). Gravity (m·g) pulls the rocket down — it lifts off only when thrust > weight.</p>
-        <div class="formula">F<sub>action</sub> = − F<sub>reaction</sub></div>
-
-        <div class="usecase">
-          <h4>Real-world use cases</h4>
-          <ul>
-            <li><b>Rocket launch:</b> exhaust pushes down, rocket pushes up.</li>
-            <li><b>Walking:</b> your foot pushes the ground back, ground pushes you forward.</li>
-            <li><b>Swimming:</b> hands push water back, water pushes you forward.</li>
-            <li><b>Gun recoil:</b> bullet flies forward, gun kicks back.</li>
-            <li><b>Balloon released:</b> air rushes out one way, balloon flies the other way.</li>
-          </ul>
-        </div>
-      </div>
+  <section class="page" id="b3">
+    <div class="page-title">
+      <h2>গ্রিড পাতা — গ্রাফ ও চিত্রের জন্য</h2>
+      <span class="formula">ভেক্টর, রেখাচিত্র ও দিক নির্দেশনা আঁকুন</span>
+    </div>
+    <div class="stage whiteboard" data-stage="b3">
+      <canvas class="sim" id="cvb3" width="1400" height="800"></canvas>
+      <canvas class="paint" id="ptb3" width="1400" height="800"></canvas>
     </div>
   </section>
 
 </main>
 
-<footer>Made for science classes · open this file in any browser · projector-friendly</footer>
+<footer>© শ্রেণিকক্ষ পদার্থবিজ্ঞান প্রদর্শনী · যেকোনো ব্রাউজারে চলবে · প্রজেক্টরের জন্য উপযুক্ত</footer>
 
 <script>
-/* ============ TABS ============ */
-const tabs=document.querySelectorAll('.tab');
-const laws=document.querySelectorAll('.law');
-tabs.forEach(t=>t.addEventListener('click',()=>{
-  tabs.forEach(x=>x.classList.remove('active'));
-  laws.forEach(x=>x.classList.remove('active'));
-  t.classList.add('active');
-  document.getElementById('law'+t.dataset.law).classList.add('active');
-}));
-
-/* ============ helpers ============ */
+/* ============================================================
+   GENERAL HELPERS
+============================================================ */
+const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){
+  return String(n).replace(/[0-9]/g,d=>bnDigits[+d]);
+}
 function arrow(ctx,x1,y1,x2,y2,color,width=3){
   ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-  const ang=Math.atan2(y2-y1,x2-x1),s=10;
-  ctx.beginPath();
-  ctx.moveTo(x2,y2);
+  const ang=Math.atan2(y2-y1,x2-x1),s=12;
+  ctx.beginPath();ctx.moveTo(x2,y2);
   ctx.lineTo(x2-s*Math.cos(ang-Math.PI/6),y2-s*Math.sin(ang-Math.PI/6));
   ctx.lineTo(x2-s*Math.cos(ang+Math.PI/6),y2-s*Math.sin(ang+Math.PI/6));
   ctx.closePath();ctx.fill();
@@ -264,99 +401,276 @@ function arrow(ctx,x1,y1,x2,y2,color,width=3){
 function drawGround(ctx,W,H,y){
   ctx.fillStyle='#0a1230';ctx.fillRect(0,y,W,H-y);
   ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
-  for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,H);ctx.stroke();}
+  for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-12,H);ctx.stroke();}
   ctx.strokeStyle='#5cc8ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
 }
 
-/* ===========================================================
+/* ============================================================
+   TABS
+============================================================ */
+const tabs = document.querySelectorAll('.tab');
+const pages = document.querySelectorAll('.page');
+let activePage = 'p1';
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  pages.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const id = t.dataset.page;
+  document.getElementById(id).classList.add('active');
+  activePage = id;
+}));
+
+/* ============================================================
+   PAINT TOOLBAR — works on whichever page is currently active
+============================================================ */
+let drawMode = false;
+let currentColor = '#dc2626';
+let currentSize = 4;
+let mode = 'pen'; // pen | eraser | line
+
+const drawToggle = document.getElementById('drawToggle');
+const eraserBtn = document.getElementById('eraserBtn');
+const lineBtn   = document.getElementById('lineBtn');
+const clearBtn  = document.getElementById('clearBtn');
+const saveBtn   = document.getElementById('saveBtn');
+const fsBtn     = document.getElementById('fsBtn');
+
+drawToggle.addEventListener('click',()=>{
+  drawMode = !drawMode;
+  drawToggle.classList.toggle('on',drawMode);
+  drawToggle.textContent = drawMode ? '✏️ আঁকার মোড: চালু' : '✏️ আঁকার মোড';
+  document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('draw',drawMode));
+});
+
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{
+  document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));
+  s.classList.add('on');
+  currentColor = s.dataset.color;
+  if(mode==='eraser'){mode='pen';eraserBtn.classList.remove('on');}
+}));
+document.querySelectorAll('.sizebtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sizebtn').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  currentSize = parseInt(b.dataset.size,10);
+}));
+
+eraserBtn.addEventListener('click',()=>{
+  mode = (mode==='eraser') ? 'pen' : 'eraser';
+  eraserBtn.classList.toggle('on',mode==='eraser');
+  lineBtn.classList.remove('on');
+  if(mode==='eraser' && !drawMode){drawToggle.click();}
+});
+lineBtn.addEventListener('click',()=>{
+  mode = (mode==='line') ? 'pen' : 'line';
+  lineBtn.classList.toggle('on',mode==='line');
+  eraserBtn.classList.remove('on');
+  if(mode==='line' && !drawMode){drawToggle.click();}
+});
+
+clearBtn.addEventListener('click',()=>{
+  const stage = document.querySelector('.page.active .stage');
+  if(!stage) return;
+  const paint = stage.querySelector('canvas.paint');
+  paint.getContext('2d').clearRect(0,0,paint.width,paint.height);
+});
+
+saveBtn.addEventListener('click',()=>{
+  const stage = document.querySelector('.page.active .stage');
+  if(!stage) return;
+  const sim = stage.querySelector('canvas.sim');
+  const pt  = stage.querySelector('canvas.paint');
+  // composite both onto a temp canvas
+  const tmp = document.createElement('canvas');
+  tmp.width = sim.width; tmp.height = sim.height;
+  const c = tmp.getContext('2d');
+  c.drawImage(sim,0,0);
+  c.drawImage(pt,0,0);
+  const a = document.createElement('a');
+  a.download = 'newton-lab-' + Date.now() + '.png';
+  a.href = tmp.toDataURL('image/png');
+  a.click();
+});
+
+fsBtn.addEventListener('click',()=>{
+  if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();}
+  else{document.exitFullscreen?.();}
+});
+
+/* ============================================================
+   PAINT — drawing on each page's overlay canvas
+============================================================ */
+function setupPaintCanvas(canvas){
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  let drawing = false;
+  let last = null;
+  let startPt = null;       // for straight-line mode
+  let snapshot = null;      // for line preview
+
+  function getPos(e){
+    const r = canvas.getBoundingClientRect();
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    return {
+      x: cx * (canvas.width / r.width),
+      y: cy * (canvas.height / r.height)
+    };
+  }
+
+  function start(e){
+    if(!drawMode) return;
+    e.preventDefault();
+    drawing = true;
+    last = getPos(e);
+    startPt = last;
+    if(mode==='line'){
+      snapshot = ctx.getImageData(0,0,canvas.width,canvas.height);
+    }
+  }
+  function move(e){
+    if(!drawing || !drawMode) return;
+    e.preventDefault();
+    const p = getPos(e);
+    if(mode==='eraser'){
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(p.x,p.y, currentSize*3, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    } else if(mode==='line'){
+      ctx.putImageData(snapshot,0,0);
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = currentSize;
+      ctx.beginPath();
+      ctx.moveTo(startPt.x,startPt.y);
+      ctx.lineTo(p.x,p.y);
+      ctx.stroke();
+    } else { // pen
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = currentSize;
+      ctx.beginPath();
+      ctx.moveTo(last.x,last.y);
+      ctx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);
+      ctx.lineTo(p.x,p.y);
+      ctx.stroke();
+    }
+    last = p;
+  }
+  function end(e){
+    if(!drawing) return;
+    drawing = false;
+    last = null; startPt = null; snapshot = null;
+  }
+  canvas.addEventListener('mousedown',start);
+  canvas.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',end);
+}
+
+document.querySelectorAll('canvas.paint').forEach(setupPaintCanvas);
+
+/* ============================================================
    LAW 1 — Inertia
-=========================================================== */
+============================================================ */
 (()=>{
   const cv=document.getElementById('cv1'),ctx=cv.getContext('2d');
   const W=cv.width,H=cv.height;
-  let x=120,v=0;
+  let x=160,v=0,lastForce=0;
   const pushS=document.getElementById('pushSlider'),pushV=document.getElementById('pushVal');
   const fricS=document.getElementById('fricSlider'),fricV=document.getElementById('fricVal');
-  const velL=document.getElementById('vel1'),netL=document.getElementById('net1'),surfL=document.getElementById('surf1'),stateL=document.getElementById('state1');
-  let lastForce=0;
+  const velL=document.getElementById('vel1'),netL=document.getElementById('net1');
+  const surfL=document.getElementById('surf1'),stateL=document.getElementById('state1');
 
-  pushS.oninput=()=>pushV.textContent=pushS.value;
-  fricS.oninput=()=>{fricV.textContent=(fricS.value/100).toFixed(2);};
-
+  pushS.oninput=()=>pushV.textContent=bn(pushS.value);
+  fricS.oninput=()=>fricV.textContent=bn((fricS.value/100).toFixed(2));
   document.getElementById('pushBtn').onclick=()=>{
-    const J=parseFloat(pushS.value);   // impulse
-    v += J/8;                          // assume mass 8 kg
-    lastForce=J;
-    setTimeout(()=>lastForce=0,200);
+    const J=parseFloat(pushS.value);
+    v += J/8;
+    lastForce=J;setTimeout(()=>lastForce=0,200);
   };
-  document.getElementById('resetBtn1').onclick=()=>{x=120;v=0;lastForce=0};
+  document.getElementById('resetBtn1').onclick=()=>{x=160;v=0;lastForce=0};
 
   function loop(){
     const mu=parseFloat(fricS.value)/100;
     const g=9.8,m=8;
-    // friction always opposes motion
     let f=0;
     if(Math.abs(v)>0.001){f=-Math.sign(v)*mu*m*g;}
     const a=f/m;
     v+=a*0.05;
     if(Math.abs(v)<0.02) v=0;
     x+=v*1.2;
-    if(x>W-80){x=W-80;v=-v*0.5}
-    if(x<60){x=60;v=-v*0.5}
+    if(x>W-100){x=W-100;v=-v*0.5}
+    if(x<70){x=70;v=-v*0.5}
 
     ctx.clearRect(0,0,W,H);
-    // background grid
+    // background
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#0d1430');bg.addColorStop(1,'#0a0f24');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='rgba(255,255,255,.04)';
-    for(let i=0;i<W;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
-    drawGround(ctx,W,H,260);
+    for(let i=0;i<W;i+=50){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
+    drawGround(ctx,W,H,380);
 
     // block
-    const bw=70,bh=70;
+    const bw=90,bh=90;
     ctx.fillStyle='#ffd166';
-    ctx.fillRect(x-bw/2,260-bh,bw,bh);
-    ctx.strokeStyle='#0b1020';ctx.lineWidth=2;ctx.strokeRect(x-bw/2,260-bh,bw,bh);
-    ctx.fillStyle='#0b1020';ctx.font='bold 16px Segoe UI';ctx.textAlign='center';
-    ctx.fillText('8 kg',x,225);
+    ctx.fillRect(x-bw/2,380-bh,bw,bh);
+    ctx.strokeStyle='#0b1020';ctx.lineWidth=2;ctx.strokeRect(x-bw/2,380-bh,bw,bh);
+    ctx.fillStyle='#0b1020';ctx.font='bold 18px "Hind Siliguri",sans-serif';ctx.textAlign='center';
+    ctx.fillText(bn('8')+' kg',x,380-bh/2+6);
 
-    // velocity arrow
     if(Math.abs(v)>0.05){
-      arrow(ctx,x,205,x+v*10,205,'#5cc8ff',3);
-      ctx.fillStyle='#5cc8ff';ctx.fillText('v',x+v*10+8*Math.sign(v),200);
+      arrow(ctx,x,380-bh-20,x+v*12,380-bh-20,'#5cc8ff',3);
+      ctx.fillStyle='#5cc8ff';ctx.font='bold 14px "Hind Siliguri"';
+      ctx.fillText('বেগ v',x+v*12+12*Math.sign(v),380-bh-26);
     }
-    // friction arrow
     if(mu>0 && Math.abs(v)>0.05){
-      arrow(ctx,x,250,x-Math.sign(v)*40,250,'#ff6b6b',2);
+      arrow(ctx,x,365,x-Math.sign(v)*55,365,'#ff6b6b',2);
+      ctx.fillStyle='#ff6b6b';ctx.fillText('ঘর্ষণ',x-Math.sign(v)*55-15,360);
     }
-    // push arrow
-    if(lastForce!==0){arrow(ctx,x-80,225,x-30,225,'#48d597',4);ctx.fillStyle='#48d597';ctx.fillText('Push',x-55,215);}
+    if(lastForce!==0){
+      arrow(ctx,x-100,380-bh/2,x-bw/2-5,380-bh/2,'#48d597',5);
+      ctx.fillStyle='#48d597';ctx.fillText('ধাক্কা',x-65,380-bh/2-12);
+    }
 
-    // labels
-    ctx.fillStyle='#9aa6c7';ctx.textAlign='left';ctx.font='13px Segoe UI';
-    ctx.fillText(mu===0?'Frictionless surface (like space/ice)':'Surface friction μ = '+mu.toFixed(2),20,30);
+    // banner
+    ctx.fillStyle='rgba(255,255,255,.08)';
+    ctx.fillRect(20,20,440,60);
+    ctx.strokeStyle='rgba(255,255,255,.15)';ctx.strokeRect(20,20,440,60);
+    ctx.fillStyle='#ffd166';ctx.textAlign='left';ctx.font='bold 16px "Hind Siliguri"';
+    ctx.fillText(mu===0?'ঘর্ষণহীন পৃষ্ঠ (যেমন মহাকাশ / বরফ)':'পৃষ্ঠের ঘর্ষণ μ = '+bn(mu.toFixed(2)),36,46);
+    ctx.fillStyle='#9aa6c7';ctx.font='13px "Hind Siliguri"';
+    ctx.fillText(Math.abs(v)<0.05?'বস্তুটি স্থির — কোনো বল নেই, কোনো গতিও নেই।':'বস্তু চলছে — ঘর্ষণ থামাচ্ছে।',36,68);
 
-    velL.textContent=v.toFixed(2);
-    netL.textContent=(f).toFixed(2);
-    surfL.textContent=mu===0?'Frictionless':(mu<0.1?'Smooth':mu<0.3?'Rough':'Very Rough');
-    stateL.textContent=Math.abs(v)<0.05?'At Rest':'In Motion';
+    velL.textContent=bn(v.toFixed(2));
+    netL.textContent=bn(f.toFixed(2));
+    surfL.textContent=mu===0?'ঘর্ষণহীন':(mu<0.1?'মসৃণ':mu<0.3?'অমসৃণ':'অতি অমসৃণ');
+    stateL.textContent=Math.abs(v)<0.05?'স্থির':'গতিশীল';
 
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
-/* ===========================================================
+/* ============================================================
    LAW 2 — F = m a
-=========================================================== */
+============================================================ */
 (()=>{
   const cv=document.getElementById('cv2'),ctx=cv.getContext('2d');
   const W=cv.width,H=cv.height;
   let x=W/2,v=0;
   const fS=document.getElementById('fSlider'),fV=document.getElementById('fVal');
   const mS=document.getElementById('mSlider'),mV=document.getElementById('mVal');
-  const aL=document.getElementById('aVal'),vL=document.getElementById('vVal'),dL=document.getElementById('dirVal'),sL=document.getElementById('scaleVal');
+  const aL=document.getElementById('aVal'),vL=document.getElementById('vVal');
+  const dL=document.getElementById('dirVal'),sL=document.getElementById('scaleVal');
 
-  fS.oninput=()=>fV.textContent=fS.value;
-  mS.oninput=()=>mV.textContent=mS.value;
+  fS.oninput=()=>fV.textContent=bn(fS.value);
+  mS.oninput=()=>mV.textContent=bn(mS.value);
   document.getElementById('resetBtn2').onclick=()=>{x=W/2;v=0;};
 
   function loop(){
@@ -364,73 +678,74 @@ function drawGround(ctx,W,H,y){
     const m=parseFloat(mS.value);
     const a=F/m;
     v+=a*0.02;
-    v*=0.995; // tiny drag so it doesn't fly off
+    v*=0.995;
     x+=v*0.6;
-    if(x>W-60){x=W-60;v=-v*0.4}
-    if(x<60){x=60;v=-v*0.4}
+    if(x>W-80){x=W-80;v=-v*0.4}
+    if(x<80){x=80;v=-v*0.4}
 
     ctx.clearRect(0,0,W,H);
-    drawGround(ctx,W,H,260);
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#0d1430');bg.addColorStop(1,'#0a0f24');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    drawGround(ctx,W,H,380);
 
-    // box, size proportional to mass
-    const bw=30+m*2.5,bh=30+m*2.5;
-    const grad=ctx.createLinearGradient(0,260-bh,0,260);
-    grad.addColorStop(0,'#7a5cff');grad.addColorStop(1,'#5cc8ff');
+    const bw=40+m*3,bh=40+m*3;
+    const grad=ctx.createLinearGradient(0,380-bh,0,380);
+    grad.addColorStop(0,'#7a5cff');grad.addColorStop(1,'#1f6feb');
     ctx.fillStyle=grad;
-    ctx.fillRect(x-bw/2,260-bh,bw,bh);
-    ctx.strokeStyle='#0b1020';ctx.lineWidth=2;ctx.strokeRect(x-bw/2,260-bh,bw,bh);
-    ctx.fillStyle='#fff';ctx.font='bold 16px Segoe UI';ctx.textAlign='center';
-    ctx.fillText(m+' kg',x,260-bh/2+5);
+    ctx.fillRect(x-bw/2,380-bh,bw,bh);
+    ctx.strokeStyle='#0b1020';ctx.lineWidth=2;ctx.strokeRect(x-bw/2,380-bh,bw,bh);
+    ctx.fillStyle='#fff';ctx.font='bold 18px "Hind Siliguri"';ctx.textAlign='center';
+    ctx.fillText(bn(m)+' kg',x,380-bh/2+6);
 
-    // force arrow
     if(F!==0){
-      const len=Math.min(120,Math.abs(F)*0.7)*Math.sign(F);
-      arrow(ctx,x-len-Math.sign(F)*bw/2,260-bh/2,x-Math.sign(F)*bw/2,260-bh/2,'#ffd166',5);
-      ctx.fillStyle='#ffd166';ctx.font='bold 14px Segoe UI';
-      ctx.fillText('F = '+F+' N',x-len-Math.sign(F)*bw/2,260-bh/2-12);
+      const len=Math.min(160,Math.abs(F)*0.9)*Math.sign(F);
+      const ay=380-bh/2;
+      arrow(ctx,x-len-Math.sign(F)*bw/2,ay,x-Math.sign(F)*bw/2,ay,'#ffd166',6);
+      ctx.fillStyle='#ffd166';ctx.font='bold 15px "Hind Siliguri"';
+      ctx.fillText('F = '+bn(F)+' N',x-len-Math.sign(F)*bw/2,ay-14);
     }
-    // acceleration arrow
     if(Math.abs(a)>0.05){
-      const al=Math.min(140,Math.abs(a)*8)*Math.sign(a);
-      arrow(ctx,x,210-bh,x+al,210-bh,'#48d597',3);
-      ctx.fillStyle='#48d597';ctx.fillText('a = '+a.toFixed(2)+' m/s²',x+al/2,200-bh);
+      const al=Math.min(180,Math.abs(a)*9)*Math.sign(a);
+      arrow(ctx,x,380-bh-30,x+al,380-bh-30,'#48d597',3);
+      ctx.fillStyle='#48d597';ctx.fillText('a = '+bn(a.toFixed(2))+' m/s²',x+al/2,380-bh-38);
     }
-    // velocity arrow
     if(Math.abs(v)>0.1){
-      arrow(ctx,x,170-bh,x+v*4,170-bh,'#5cc8ff',2);
-      ctx.fillStyle='#5cc8ff';ctx.fillText('v',x+v*4+6*Math.sign(v),168-bh);
+      arrow(ctx,x,380-bh-60,x+v*4,380-bh-60,'#5cc8ff',2);
+      ctx.fillStyle='#5cc8ff';ctx.fillText('v',x+v*4+8*Math.sign(v),380-bh-66);
     }
 
-    // formula box on canvas
-    ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(20,20,260,55);
-    ctx.strokeStyle='rgba(255,255,255,.1)';ctx.strokeRect(20,20,260,55);
-    ctx.fillStyle='#ffd166';ctx.textAlign='left';ctx.font='bold 18px Cambria';
-    ctx.fillText(`a = F / m = ${F} / ${m} = ${a.toFixed(2)} m/s²`,32,55);
+    // formula banner
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(20,20,360,60);
+    ctx.strokeStyle='rgba(255,255,255,.15)';ctx.strokeRect(20,20,360,60);
+    ctx.fillStyle='#ffd166';ctx.textAlign='left';ctx.font='bold 18px "Tiro Bangla","Cambria Math"';
+    ctx.fillText('a = F / m = '+bn(F)+' / '+bn(m)+' = '+bn(a.toFixed(2))+' m/s²',36,55);
 
-    aL.textContent=a.toFixed(2);
-    vL.textContent=v.toFixed(2);
-    dL.textContent=F>0?'→ Right':F<0?'← Left':'No force';
-    sL.textContent=m<8?'Light':m<20?'Medium':m<35?'Heavy':'Very Heavy';
+    aL.textContent=bn(a.toFixed(2));
+    vL.textContent=bn(v.toFixed(2));
+    dL.textContent=F>0?'→ ডান':F<0?'← বাম':'বল নেই';
+    sL.textContent=m<8?'হালকা':m<20?'মাঝারি':m<35?'ভারী':'অতি ভারী';
 
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
-/* ===========================================================
+/* ============================================================
    LAW 3 — Action / Reaction (rocket)
-=========================================================== */
+============================================================ */
 (()=>{
   const cv=document.getElementById('cv3'),ctx=cv.getContext('2d');
   const W=cv.width,H=cv.height;
   let y=0,vy=0,igniting=false;
   const tS=document.getElementById('thrustSlider'),tV=document.getElementById('thrustVal');
   const rmS=document.getElementById('rmSlider'),rmV=document.getElementById('rmVal');
-  const aL=document.getElementById('actVal'),rL=document.getElementById('reactVal'),altL=document.getElementById('altVal'),naL=document.getElementById('naVal');
+  const aL=document.getElementById('actVal'),rL=document.getElementById('reactVal');
+  const altL=document.getElementById('altVal'),naL=document.getElementById('naVal');
   let particles=[];
 
-  tS.oninput=()=>tV.textContent=tS.value;
-  rmS.oninput=()=>rmV.textContent=rmS.value;
+  tS.oninput=()=>tV.textContent=bn(tS.value);
+  rmS.oninput=()=>rmV.textContent=bn(rmS.value);
   document.getElementById('ignite').onclick=()=>{igniting=true};
   document.getElementById('cutoff').onclick=()=>{igniting=false};
   document.getElementById('resetBtn3').onclick=()=>{y=0;vy=0;igniting=false;particles=[]};
@@ -439,102 +754,133 @@ function drawGround(ctx,W,H,y){
     const T=igniting?parseFloat(tS.value):0;
     const m=parseFloat(rmS.value);
     const g=9.8;
-    const Fnet = T - m*g;
+    const Fnet=T-m*g;
     const a=Fnet/m;
     vy+=a*0.03;
     y+=vy*0.6;
     if(y<0){y=0;vy=0;}
 
     ctx.clearRect(0,0,W,H);
-    // sky gradient
     const sky=ctx.createLinearGradient(0,0,0,H);
     sky.addColorStop(0,'#0a0f24');sky.addColorStop(1,'#1a2347');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-
-    // stars
     ctx.fillStyle='rgba(255,255,255,.6)';
-    for(let i=0;i<40;i++){
-      const sx=(i*73)%W,sy=(i*131)%H;
-      ctx.fillRect(sx,sy,1.5,1.5);
-    }
-    drawGround(ctx,W,H,300);
+    for(let i=0;i<60;i++){const sx=(i*73)%W,sy=(i*131)%H;ctx.fillRect(sx,sy,1.5,1.5);}
+    drawGround(ctx,W,H,420);
 
-    // rocket position
     const rx=W/2;
-    const screenY=300 - 60 - y; // base of rocket
-    const rocketBaseY=Math.max(60,screenY);
+    const screenY=420-80-y;
+    const rocketBaseY=Math.max(80,screenY);
 
-    // exhaust particles
     if(igniting){
-      for(let i=0;i<3;i++){
+      for(let i=0;i<5;i++){
         particles.push({
-          x:rx+(Math.random()-0.5)*14,
-          y:rocketBaseY+25,
-          vx:(Math.random()-0.5)*1.5,
-          vy:2+Math.random()*3,
-          life:30+Math.random()*20,
-          size:6+Math.random()*5
+          x:rx+(Math.random()-0.5)*16,
+          y:rocketBaseY+30,
+          vx:(Math.random()-0.5)*1.8,
+          vy:2.5+Math.random()*3.5,
+          life:30+Math.random()*25,
+          size:7+Math.random()*6
         });
       }
     }
     particles.forEach(p=>{
       p.x+=p.vx;p.y+=p.vy;p.life--;
-      const t=p.life/50;
-      ctx.fillStyle=`rgba(${255},${180+Math.random()*40},${50},${t})`;
+      const t=p.life/55;
+      ctx.fillStyle=`rgba(255,${180+Math.random()*40},${50},${t})`;
       ctx.beginPath();ctx.arc(p.x,p.y,p.size*t,0,Math.PI*2);ctx.fill();
     });
     particles=particles.filter(p=>p.life>0);
 
-    // rocket body
+    // rocket
     ctx.save();ctx.translate(rx,rocketBaseY);
-    // body
     ctx.fillStyle='#e9eefc';
     ctx.beginPath();
-    ctx.moveTo(-15,25);ctx.lineTo(-15,-30);
-    ctx.quadraticCurveTo(0,-55,15,-30);
-    ctx.lineTo(15,25);ctx.closePath();ctx.fill();
+    ctx.moveTo(-18,32);ctx.lineTo(-18,-38);
+    ctx.quadraticCurveTo(0,-66,18,-38);
+    ctx.lineTo(18,32);ctx.closePath();ctx.fill();
     ctx.strokeStyle='#0b1020';ctx.lineWidth=2;ctx.stroke();
-    // window
-    ctx.fillStyle='#5cc8ff';ctx.beginPath();ctx.arc(0,-15,6,0,Math.PI*2);ctx.fill();
-    // fins
-    ctx.fillStyle='#ff6b6b';
-    ctx.beginPath();ctx.moveTo(-15,25);ctx.lineTo(-28,30);ctx.lineTo(-15,10);ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.moveTo(15,25);ctx.lineTo(28,30);ctx.lineTo(15,10);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#1f6feb';ctx.beginPath();ctx.arc(0,-18,7,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#dc2626';
+    ctx.beginPath();ctx.moveTo(-18,32);ctx.lineTo(-34,38);ctx.lineTo(-18,12);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(18,32);ctx.lineTo(34,38);ctx.lineTo(18,12);ctx.closePath();ctx.fill();
     ctx.restore();
 
-    // arrows: action down, reaction up
     if(igniting){
-      // reaction (up) on rocket
-      arrow(ctx,rx+50,rocketBaseY,rx+50,rocketBaseY-Math.min(120,T*0.4),'#48d597',4);
-      ctx.fillStyle='#48d597';ctx.font='bold 13px Segoe UI';ctx.textAlign='left';
-      ctx.fillText('Reaction (rocket up) '+T+' N',rx+58,rocketBaseY-40);
-      // action (down) on gas
-      arrow(ctx,rx-50,rocketBaseY+10,rx-50,rocketBaseY+10+Math.min(120,T*0.4),'#ff6b6b',4);
+      arrow(ctx,rx+60,rocketBaseY,rx+60,rocketBaseY-Math.min(150,T*0.45),'#48d597',5);
+      ctx.fillStyle='#48d597';ctx.font='bold 14px "Hind Siliguri"';ctx.textAlign='left';
+      ctx.fillText('প্রতিক্রিয়া (রকেট ↑) '+bn(T)+' N',rx+72,rocketBaseY-50);
+
+      arrow(ctx,rx-60,rocketBaseY+12,rx-60,rocketBaseY+12+Math.min(150,T*0.45),'#ff6b6b',5);
       ctx.fillStyle='#ff6b6b';ctx.textAlign='right';
-      ctx.fillText('Action (gas down) '+T+' N',rx-58,rocketBaseY+50);
-      // weight
-      arrow(ctx,rx,rocketBaseY+30,rx,rocketBaseY+30+Math.min(80,m*g*0.3),'#ffd166',3);
+      ctx.fillText('ক্রিয়া (গ্যাস ↓) '+bn(T)+' N',rx-72,rocketBaseY+60);
+
+      arrow(ctx,rx,rocketBaseY+38,rx,rocketBaseY+38+Math.min(100,m*g*0.35),'#ffd166',3);
       ctx.fillStyle='#ffd166';ctx.textAlign='center';
-      ctx.fillText('Weight m·g = '+(m*g).toFixed(0)+' N',rx,rocketBaseY+30+Math.min(80,m*g*0.3)+14);
+      ctx.fillText('ওজন m·g = '+bn((m*g).toFixed(0))+' N',rx,rocketBaseY+38+Math.min(100,m*g*0.35)+18);
     }
 
-    // banner
-    ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(20,20,360,55);
-    ctx.strokeStyle='rgba(255,255,255,.1)';ctx.strokeRect(20,20,360,55);
-    ctx.fillStyle='#5cc8ff';ctx.textAlign='left';ctx.font='bold 16px Cambria';
-    ctx.fillText(`Thrust ${T} N  −  Weight ${(m*g).toFixed(0)} N  =  Net ${Fnet.toFixed(0)} N`,32,45);
-    ctx.fillStyle=Fnet>0?'#48d597':'#ff6b6b';ctx.font='bold 13px Segoe UI';
-    ctx.fillText(Fnet>0?'Lift-off! 🚀':(igniting?'Not enough thrust':'Engines off'),32,68);
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(20,20,460,70);
+    ctx.strokeStyle='rgba(255,255,255,.15)';ctx.strokeRect(20,20,460,70);
+    ctx.fillStyle='#5cc8ff';ctx.textAlign='left';ctx.font='bold 16px "Hind Siliguri"';
+    ctx.fillText('থ্রাস্ট '+bn(T)+' N − ওজন '+bn((m*g).toFixed(0))+' N = নীট '+bn(Fnet.toFixed(0))+' N',36,48);
+    ctx.fillStyle=Fnet>0?'#48d597':'#ff6b6b';ctx.font='bold 14px "Hind Siliguri"';
+    ctx.fillText(Fnet>0?'উৎক্ষেপণ! 🚀':(igniting?'পর্যাপ্ত থ্রাস্ট নেই':'ইঞ্জিন বন্ধ'),36,76);
 
-    aL.textContent=igniting?T:0;
-    rL.textContent=igniting?T:0;
-    altL.textContent=y.toFixed(1);
-    naL.textContent=a.toFixed(2);
+    aL.textContent=bn(igniting?T:0);
+    rL.textContent=bn(igniting?T:0);
+    altL.textContent=bn(y.toFixed(1));
+    naL.textContent=bn(a.toFixed(2));
 
     requestAnimationFrame(loop);
   }
   loop();
 })();
+
+/* ============================================================
+   BLANK PAGES — backgrounds rendered once
+============================================================ */
+function drawBlank(canvas, kind){
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  if(kind==='ruled'){
+    ctx.strokeStyle='#cfd8e3';ctx.lineWidth=1;
+    for(let y=60;y<H;y+=44){
+      ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(W-20,y);ctx.stroke();
+    }
+    // red margin line
+    ctx.strokeStyle='#f0a3a3';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(110,20);ctx.lineTo(110,H-20);ctx.stroke();
+    // header
+    ctx.fillStyle='#94a3b8';ctx.font='14px "Hind Siliguri"';ctx.textAlign='left';
+    ctx.fillText('তারিখ: ___________________   বিষয়: পদার্থবিজ্ঞান',130,40);
+  } else if(kind==='grid'){
+    ctx.strokeStyle='#dde7f3';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=30){
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+    }
+    for(let y=0;y<H;y+=30){
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    }
+    // bolder every 5
+    ctx.strokeStyle='#bcccdf';ctx.lineWidth=1.2;
+    for(let x=0;x<W;x+=150){
+      ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+    }
+    for(let y=0;y<H;y+=150){
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+    }
+  } else {
+    // plain — subtle watermark
+    ctx.fillStyle='#f1f5fb';ctx.font='bold 56px "Hind Siliguri"';ctx.textAlign='center';
+    ctx.fillText('শিক্ষকের বোর্ড',W/2,H/2);
+  }
+}
+drawBlank(document.getElementById('cvb1'),'plain');
+drawBlank(document.getElementById('cvb2'),'ruled');
+drawBlank(document.getElementById('cvb3'),'grid');
+
 </script>
 </body>
 </html>
